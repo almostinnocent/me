@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yourname - profile</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -21,30 +21,41 @@ body {
     justify-content: center;
     align-items: center;
     background: #08080b;
-    color: white;
     font-family: Inter, sans-serif;
-    padding: 20px;
+    color: #111;
+    padding: 30px 15px;
 }
+
+/* ФОН */
 
 .background {
     position: fixed;
     inset: 0;
-    z-index: -1;
-    background:
-        radial-gradient(circle at center,
-        rgba(120,80,180,.15), transparent 60%),
-        #08080b;
+    z-index: -2;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #08080b;
 }
 
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+}
+
+/* КАРТОЧКА */
+
 .profile {
-    width: 420px;
+    width: 580px;
     max-width: 100%;
-    padding: 30px;
+    padding: 35px;
     text-align: center;
-    background: rgba(18,18,24,.85);
-    backdrop-filter: blur(20px);
-    border: 1px solid #25252e;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.05);
     border-radius: 20px;
+    box-shadow: 0 15px 60px rgba(0,0,0,0.3);
     animation: appear 1s ease;
 }
 
@@ -59,6 +70,8 @@ body {
     }
 }
 
+/* АВАТАР */
+
 .avatar {
     width: 110px;
     height: 110px;
@@ -66,7 +79,7 @@ body {
     border-radius: 50%;
     overflow: hidden;
     border: 2px solid #b49aff;
-    box-shadow: 0 0 25px #b49aff33;
+    box-shadow: 0 0 20px #b49aff44;
 }
 
 .avatar img {
@@ -75,28 +88,35 @@ body {
     object-fit: cover;
 }
 
+/* ИМЯ */
+
 .username {
-    font-size: 27px;
+    font-size: 28px;
     font-weight: 800;
+    color: #111;
 }
 
 .verified {
-    color: #b49aff;
+    color: #9874e8;
 }
 
 .tag {
     margin-top: 8px;
-    color: #85858e;
+    color: #777;
     font-size: 11px;
     letter-spacing: 2px;
 }
 
+/* ОПИСАНИЕ */
+
 .description {
     margin: 20px 0;
     font-size: 13px;
-    color: #aaaab4;
+    color: #555;
     line-height: 1.8;
 }
+
+/* СТАТУС */
 
 .status {
     display: inline-flex;
@@ -104,19 +124,21 @@ body {
     gap: 8px;
     padding: 8px 13px;
     margin-bottom: 20px;
-    border: 1px solid #25252e;
+    border: 1px solid #eee;
     border-radius: 20px;
-    color: #aaaab4;
+    color: #777;
     font-size: 11px;
 }
 
 .dot {
     width: 7px;
     height: 7px;
-    background: #9cdb9c;
+    background: #73c781;
     border-radius: 50%;
-    box-shadow: 0 0 10px #9cdb9c;
+    box-shadow: 0 0 10px #73c781;
 }
+
+/* ССЫЛКИ */
 
 .links {
     display: flex;
@@ -126,27 +148,31 @@ body {
 
 .link {
     padding: 14px;
-    background: #ffffff05;
-    border: 1px solid #ffffff0d;
+    background: #f7f7f7;
+    border: 1px solid #eee;
     border-radius: 10px;
     text-decoration: none;
-    color: white;
+    color: #222;
     font-size: 13px;
+    font-weight: 600;
     transition: .25s;
 }
 
 .link:hover {
     border-color: #b49aff;
-    background: #b49aff15;
+    background: #f0eaff;
     transform: translateY(-2px);
 }
+
+/* SOUNDCLOUD */
 
 .music {
     margin-top: 22px;
     overflow: hidden;
     border-radius: 12px;
-    border: 1px solid #25252e;
-    background: #ffffff05;
+    border: 1px solid #eee;
+    background: #f7f7f7;
+    width: 100%;
 }
 
 .music iframe {
@@ -156,24 +182,39 @@ body {
     border: none;
 }
 
+/* ПОДВАЛ */
+
 .footer {
     margin-top: 20px;
     font-size: 10px;
-    color: #55555e;
+    color: #999;
     letter-spacing: 2px;
 }
 
 .clock {
     margin-top: 8px;
     font-size: 11px;
-    color: #85858e;
+    color: #777;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 600px) {
+    .profile {
+        padding: 25px 18px;
+        width: 100%;
+    }
+
+    .username {
+        font-size: 24px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="background"></div>
+<div class="background" id="background"></div>
 
 <div class="profile">
 
@@ -199,10 +240,9 @@ body {
     </div>
 
     <div class="links">
-        <a class="link" href="https://t.me/yourname">↗ Telegram</a>
-        <a class="link" href="https://discord.com">↗ Discord</a>
-        <a class="link" href="https://github.com/yourname">↗ GitHub</a>
-        <a class="link" href="https://instagram.com/yourname">↗ Instagram</a>
+        <a class="link" href="https://www.roblox.com/users/11640745562/profile">↗ robwlox</a>
+        <a class="link" href="https://soundcloud.com/i8i9">↗ sowundclowud</a>
+        <a class="link" href="https://steamcommunity.com/id/su1c">↗ stweam</a>
     </div>
 
     <div class="music">
@@ -213,7 +253,7 @@ body {
         </iframe>
     </div>
 
-    <div class="footer">MADE WITH VOID</div>
+    <div class="footer">he/him, 8teen</div>
     <div class="clock" id="clock"></div>
 
 </div>
@@ -223,25 +263,26 @@ body {
 // ===== НАСТРОЙКИ =====
 
 // АВАТАРКА
-// Нужна прямая ссылка на изображение
-// Например, ссылка на картинку с i.pinimg.com
+const avatarURL = "https://i.pinimg.com/736x/d4/8e/bc/d48ebc8ee887b9a84de8714847e784bb.jpg";
 
-const avatarURL = "https://i.pinimg.com/736x/a2/2a/04/a22a044a9a0a96d3ab65e6b959091d9a.jpg";
+// ЗАДНИЙ ФОН
+const backgroundURL = "https://i.pinimg.com/736x/4c/9f/36/4c9f36dfa6e85412593fb508f0cf9407.jpg";
 
 // SOUND CLOUD
-// Вставляй обычную ссылку на трек
-
 const soundcloudURL = "https://soundcloud.com/sillycatmemes/spooky-black-already-dead";
 
 // ИМЯ
 const username = "ilya";
 
 // ОПИСАНИЕ
-const description = "uwu uwu uwu uwu";
+const description = "*vibecoded guns.lol type site*";
 
 // ===== НЕ ТРОГАТЬ НИЖЕ =====
 
 document.getElementById("avatar").src = avatarURL;
+
+document.getElementById("background").style.backgroundImage =
+    `url("${backgroundURL}")`;
 
 document.querySelector(".username").innerHTML =
     username + ' <span class="verified">✦</span>';
