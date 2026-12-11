@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yourname - profile</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -15,61 +15,36 @@
     box-sizing: border-box;
 }
 
-:root {
-    --accent: #b49aff;
-    --bg: #08080b;
-    --card: rgba(18, 18, 24, 0.78);
-    --text: #ffffff;
-    --muted: #85858e;
-}
-
 body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--text);
     min-height: 100vh;
-    overflow-x: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
+    background: #08080b;
+    color: white;
+    font-family: Inter, sans-serif;
+    padding: 20px;
 }
-
-/* ФОН */
 
 .background {
     position: fixed;
     inset: 0;
-    z-index: -2;
+    z-index: -1;
     background:
-        radial-gradient(ellipse at 50% 40%,
-        rgba(110, 75, 170, 0.13),
-        transparent 60%),
+        radial-gradient(circle at center,
+        rgba(120,80,180,.15), transparent 60%),
         #08080b;
 }
 
-.background::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?q=80&w=2000");
-    background-size: cover;
-    background-position: center;
-    opacity: 0.12;
-    filter: grayscale(100%);
-}
-
-/* ОСНОВНАЯ КАРТОЧКА */
-
 .profile {
     width: 420px;
-    max-width: 92%;
-    padding: 35px;
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 22px;
-    background: var(--card);
-    backdrop-filter: blur(20px);
+    max-width: 100%;
+    padding: 30px;
     text-align: center;
-    box-shadow: 0 0 80px rgba(0,0,0,0.4);
+    background: rgba(18,18,24,.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid #25252e;
+    border-radius: 20px;
     animation: appear 1s ease;
 }
 
@@ -84,16 +59,14 @@ body {
     }
 }
 
-/* АВАТАР */
-
 .avatar {
-    width: 105px;
-    height: 105px;
+    width: 110px;
+    height: 110px;
     margin: 0 auto 20px;
     border-radius: 50%;
-    border: 2px solid var(--accent);
-    box-shadow: 0 0 25px rgba(180,154,255,0.3);
     overflow: hidden;
+    border: 2px solid #b49aff;
+    box-shadow: 0 0 25px #b49aff33;
 }
 
 .avatar img {
@@ -102,57 +75,39 @@ body {
     object-fit: cover;
 }
 
-.avatar-placeholder {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #1a1428, #8c6bcb);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 35px;
-    font-weight: 800;
-}
-
-/* ИМЯ */
-
 .username {
-    font-size: 28px;
+    font-size: 27px;
     font-weight: 800;
-    letter-spacing: -1px;
 }
 
 .verified {
-    color: var(--accent);
-    font-size: 16px;
+    color: #b49aff;
 }
 
 .tag {
     margin-top: 8px;
-    font-size: 12px;
-    color: var(--muted);
+    color: #85858e;
+    font-size: 11px;
     letter-spacing: 2px;
-    text-transform: uppercase;
 }
 
 .description {
     margin: 20px 0;
-    color: #b8b8c0;
     font-size: 13px;
+    color: #aaaab4;
     line-height: 1.8;
 }
-
-/* СТАТУС */
 
 .status {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 8px 13px;
-    border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 20px;
+    border: 1px solid #25252e;
     border-radius: 20px;
+    color: #aaaab4;
     font-size: 11px;
-    color: #a4a4ad;
-    margin-bottom: 22px;
 }
 
 .dot {
@@ -163,8 +118,6 @@ body {
     box-shadow: 0 0 10px #9cdb9c;
 }
 
-/* ССЫЛКИ */
-
 .links {
     display: flex;
     flex-direction: column;
@@ -173,96 +126,47 @@ body {
 
 .link {
     padding: 14px;
+    background: #ffffff05;
+    border: 1px solid #ffffff0d;
     border-radius: 10px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.05);
-    color: white;
     text-decoration: none;
+    color: white;
     font-size: 13px;
-    font-weight: 600;
-    transition: 0.25s;
+    transition: .25s;
 }
 
 .link:hover {
-    background: rgba(180,154,255,0.1);
-    border-color: var(--accent);
+    border-color: #b49aff;
+    background: #b49aff15;
     transform: translateY(-2px);
-    box-shadow: 0 0 20px rgba(180,154,255,0.08);
 }
-
-.link span {
-    color: var(--accent);
-    margin-right: 8px;
-}
-
-/* МУЗЫКА */
 
 .music {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px;
     margin-top: 22px;
-    background: rgba(255,255,255,0.025);
-    border-radius: 10px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #25252e;
+    background: #ffffff05;
 }
 
-.music-info {
-    text-align: left;
-}
-
-.music-title {
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.music-sub {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 5px;
-}
-
-.play {
-    background: var(--accent);
-    color: #09090c;
+.music iframe {
+    display: block;
+    width: 100%;
+    height: 166px;
     border: none;
-    border-radius: 50%;
-    width: 35px;
-    height: 35px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: 0.2s;
 }
-
-.play:hover {
-    transform: scale(1.1);
-}
-
-/* НИЖНЯЯ ЧАСТЬ */
 
 .footer {
-    margin-top: 25px;
+    margin-top: 20px;
     font-size: 10px;
     color: #55555e;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
 .clock {
     margin-top: 8px;
     font-size: 11px;
-    color: var(--muted);
-}
-
-/* МОБИЛЬНАЯ ВЕРСИЯ */
-
-@media (max-width: 480px) {
-    .profile {
-        padding: 27px 22px;
-    }
-
-    .username {
-        font-size: 24px;
-    }
+    color: #85858e;
 }
 </style>
 </head>
@@ -274,7 +178,7 @@ body {
 <div class="profile">
 
     <div class="avatar">
-        <div class="avatar-placeholder">Y</div>
+        <img id="avatar" alt="avatar">
     </div>
 
     <h1 class="username">
@@ -295,75 +199,71 @@ body {
     </div>
 
     <div class="links">
-        <a class="link" href="https://t.me/yourname">
-            <span>↗</span> Telegram
-        </a>
-
-        <a class="link" href="https://discord.com">
-            <span>↗</span> Discord
-        </a>
-
-        <a class="link" href="https://github.com/yourname">
-            <span>↗</span> GitHub
-        </a>
-
-        <a class="link" href="https://instagram.com/yourname">
-            <span>↗</span> Instagram
-        </a>
+        <a class="link" href="https://t.me/yourname">↗ Telegram</a>
+        <a class="link" href="https://discord.com">↗ Discord</a>
+        <a class="link" href="https://github.com/yourname">↗ GitHub</a>
+        <a class="link" href="https://instagram.com/yourname">↗ Instagram</a>
     </div>
 
     <div class="music">
-        <div class="music-info">
-            <div class="music-title">night ambience</div>
-            <div class="music-sub">unknown artist • 00:00</div>
-        </div>
-
-        <button class="play" id="play">▶</button>
+        <iframe
+            id="soundcloud"
+            allow="autoplay"
+            scrolling="no">
+        </iframe>
     </div>
 
-    <audio id="audio" loop>
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
-
-    <div class="footer">
-        MADE WITH VOID
-    </div>
-
+    <div class="footer">MADE WITH VOID</div>
     <div class="clock" id="clock"></div>
 
 </div>
 
 <script>
-const audio = document.getElementById("audio");
-const button = document.getElementById("play");
 
-button.addEventListener("click", async () => {
-    if (audio.paused) {
-        try {
-            await audio.play();
-            button.textContent = "Ⅱ";
-        } catch {
-            button.textContent = "!";
-        }
-    } else {
-        audio.pause();
-        button.textContent = "▶";
-    }
-});
+// ===== НАСТРОЙКИ =====
+
+// АВАТАРКА
+// Нужна прямая ссылка на изображение
+// Например, ссылка на картинку с i.pinimg.com
+
+const avatarURL = "ВСТАВЬ_ССЫЛКУ_НА_АВАТАРКУ";
+
+// SOUND CLOUD
+// Вставляй обычную ссылку на трек
+
+const soundcloudURL = "ВСТАВЬ_ССЫЛКУ_НА_ТРЕК";
+
+// ИМЯ
+const username = "yourname";
+
+// ОПИСАНИЕ
+const description = "lost in my own thoughts.";
+
+// ===== НЕ ТРОГАТЬ НИЖЕ =====
+
+document.getElementById("avatar").src = avatarURL;
+
+document.querySelector(".username").innerHTML =
+    username + ' <span class="verified">✦</span>';
+
+document.querySelector(".description").innerHTML =
+    description.replace(/\n/g, "<br>");
+
+const embedURL =
+    "https://w.soundcloud.com/player/?url=" +
+    encodeURIComponent(soundcloudURL) +
+    "&color=%23b49aff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false";
+
+document.getElementById("soundcloud").src = embedURL;
 
 function updateClock() {
-    const now = new Date();
-
     document.getElementById("clock").textContent =
-        now.toLocaleTimeString("ru-RU", {
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit"
-        });
+        new Date().toLocaleTimeString("ru-RU");
 }
 
-setInterval(updateClock, 1000);
 updateClock();
+setInterval(updateClock, 1000);
+
 </script>
 
 </body>
